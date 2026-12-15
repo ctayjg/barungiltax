@@ -46,7 +46,15 @@
   /* ---------- 상단 메뉴 ---------- */
   var page = document.body.getAttribute('data-page');
   var isHome = page === 'home';
-  var H = isHome ? '' : 'index.html'; // 메인이 아닌 페이지에서는 index.html#섹션 으로 이동
+  // 사이트 맨 위 주소: 이 파일(js/layout.js)의 주소에서 계산합니다.
+  // 세무 가이드처럼 폴더 안에 있는 페이지(/guide/...)에서도 메뉴·로고·푸터 링크가 맞게 갑니다.
+  var ROOT = (function () {
+    var s = document.currentScript && document.currentScript.src;
+    var m = s && s.match(/^(.*\/)js\/layout\.js(?:[?#].*)?$/);
+    return m ? m[1] : '/';
+  })();
+  var HOME = location.protocol === 'file:' ? ROOT + 'index.html' : ROOT;
+  var H = isHome ? '' : HOME; // 메인이 아닌 페이지에서는 메인의 #섹션 으로 이동
 
   var MENU = [
     { label: '소개', href: H + '#about', key: 'about' },
@@ -61,10 +69,10 @@
       ]
     },
     {
-      label: '세무 자료실', href: 'board.html', key: 'board',
-      sub: [{ label: '전체 보기', href: 'board.html' }, { label: '처리 사례', href: 'board.html?cat=case' }].concat(
+      label: '세무 자료실', href: ROOT + 'board.html', key: 'board',
+      sub: [{ label: '세무 가이드', href: ROOT + 'guide/' }, { label: '전체 보기', href: ROOT + 'board.html' }, { label: '처리 사례', href: ROOT + 'board.html?cat=case' }].concat(
         (window.CATEGORIES || []).map(function (c) {
-          return { label: c.name, href: 'board.html?cat=' + c.id };
+          return { label: c.name, href: ROOT + 'board.html?cat=' + c.id };
         })
       )
     },
@@ -86,7 +94,7 @@
     }).join('');
 
     return '<div class="container header__inner">' +
-      '<a href="' + (isHome ? '#top' : 'index.html') + '" class="logo" aria-label="' + SITE.name + ' 홈">' + logoHtml() + '</a>' +
+      '<a href="' + (isHome ? '#top' : HOME) + '" class="logo" aria-label="' + SITE.name + ' 홈">' + logoHtml() + '</a>' +
       '<nav class="nav" id="nav" aria-label="주요 메뉴"><ul class="nav__list">' + items + '</ul></nav>' +
       '<a href="' + H + '#contact" class="nav__cta">상담 문의</a>' +  // 상담 문의 구역으로 이동 (다른 페이지에서는 메인의 상담 문의로)
     '</div>';
@@ -100,7 +108,7 @@
         '<p>' + SITE.addressFull + '</p>' +
         '<p><b>T</b> ' + SITE.phone + '<span class="sep"></span><b>F</b> ' + SITE.fax + '<span class="sep"></span><b>E</b> ' + SITE.email + '</p>' +
         '<p>대표 세무사 ' + SITE.ceo + '</p>' +
-        '<p class="footer__links"><a href="board.html">세무 자료실</a><a href="' + LINKS.kakao + '" target="_blank" rel="noopener">카카오톡 상담 문의</a><a href="' + LINKS.blog + '" target="_blank" rel="noopener">네이버 블로그</a></p>' +
+        '<p class="footer__links"><a href="' + ROOT + 'board.html">세무 자료실</a><a href="' + LINKS.kakao + '" target="_blank" rel="noopener">카카오톡 상담 문의</a><a href="' + LINKS.blog + '" target="_blank" rel="noopener">네이버 블로그</a></p>' +
       '</div>' +
       '<p class="footer__copy">© 2026 ' + SITE.name + '. All rights reserved.</p>' +
     '</div>';
@@ -159,8 +167,8 @@
   fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="none" d="M12 3.5c-5.2 0-9.5 3.3-9.5 7.4 0 2.6 1.8 4.9 4.4 6.2l-.9 3.3c-.1.4.3.6.6.4l3.9-2.6c.5.1 1 .1 1.5.1 5.2 0 9.5-3.3 9.5-7.4S17.2 3.5 12 3.5Z"/></svg>상담 문의';
   document.body.appendChild(fab);
 
-  // 현재 페이지 메뉴 강조 (자료실 페이지)
-  if (page === 'board' || page === 'post') {
+  // 현재 페이지 메뉴 강조 (자료실 · 세무 가이드 페이지)
+  if (page === 'board' || page === 'post' || page === 'guide') {
     var cur = header.querySelector('[data-key="board"]');
     if (cur) cur.classList.add('is-current');
   }

@@ -23,6 +23,58 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="css/style.css">
+  <!-- 검색엔진·AI가 읽는 사무소 정보 (화면에는 보이지 않음). 전화·주소가 바뀌면 js/layout.js 의 SITE 와 함께 여기도 고칠 것 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "AccountingService",
+        "@id": "https://barungiltax.com/#office",
+        "name": "바른길세무회계",
+        "alternateName": "BARUNGIL TAX ACCOUNTING",
+        "url": "https://barungiltax.com/",
+        "image": "https://barungiltax.com/assets/og-image.png",
+        "description": "양도소득세, 상속세, 증여세, 비거주자 세무와 경정청구·조세불복을 전문으로 하는 바른길세무회계. 재산이 움직일 때, 절세의 바른길로 안내합니다. 강남역 5번 출구 도보 3분.",
+        "telephone": "+82-10-8762-2146",
+        "faxNumber": "+82-2-6008-2146",
+        "email": "ctayjg@naver.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "서초대로78길 42, 5층 506호 (서초동, 현대기림오피스텔)",
+          "addressLocality": "서초구",
+          "addressRegion": "서울특별시",
+          "addressCountry": "KR"
+        },
+        "areaServed": { "@type": "Country", "name": "대한민국" },
+        "knowsAbout": ["양도소득세", "상속세", "증여세", "비거주자 양도소득세", "경정청구", "조세불복"],
+        "sameAs": [
+          "https://blog.naver.com/ctayjg",
+          "https://map.naver.com/p/entry/place/1731242998",
+          "https://pf.kakao.com/_xfhuEn"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://barungiltax.com/#person",
+        "name": "양정길",
+        "jobTitle": "세무사",
+        "image": "https://barungiltax.com/assets/profile.jpg",
+        "url": "https://barungiltax.com/#about",
+        "worksFor": { "@id": "https://barungiltax.com/#office" },
+        "sameAs": ["https://blog.naver.com/ctayjg"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://barungiltax.com/#website",
+        "name": "바른길세무회계",
+        "url": "https://barungiltax.com/",
+        "inLanguage": "ko-KR",
+        "publisher": { "@id": "https://barungiltax.com/#office" }
+      }
+    ]
+  }
+  </script>
 </head>
 <!--
   회사 정보(전화·주소·카카오톡 채널 주소 등)와 로고는 js/layout.js 의 SITE 에서 가져옵니다.
@@ -111,6 +163,7 @@
             <span class="area__num">04</span>
             <h3>비거주자</h3>
             <p>거주자·비거주자 판정부터 비과세 특례 적용 가능성을 검토하고, 신고부터 매각 대금의 해외 송금까지 한 번에 해결합니다.</p>
+            <a class="area__guide" href="guide/nonresident/">가이드 보기 →</a>  <!-- 세무 가이드(비거주자 양도세) 목차로. 2026-12-15 추가 -->
             <a class="area__link" href="board.html?cat=nonresident">관련 칼럼 <b data-count="nonresident"></b>편 →</a>
           </li>
           <li class="area" id="svc-appeal">

@@ -558,3 +558,147 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .board__tags button::before { content: "#"; margin-right: 1px; color: var(--green); }
 .board__tags li::before { content: none; }
 .board__tags li:hover { border-color: var(--green); }
+
+/* =====================================================================
+ * 세무 가이드 (/guide/...) — 2026-12-15 추가
+ * 꼭지 페이지는 자료 상세의 틀(.post-page · .post · .post__body · .post__cta)을 그대로 쓰고,
+ * 아래 규칙만 더합니다. 목록 페이지: 가이드 첫 화면(.guide-series), 시리즈 목차(.guide-toc)
+ * ===================================================================== */
+
+/* 초안 표시: <body ... data-draft> 인 페이지에만 보임. 이런 페이지는 올릴 폴더(deploy)에 들어가지 않음 */
+body[data-draft]::after {
+  content: "초안 미리보기 · 공개 전 페이지 (올릴 폴더에서 자동으로 빠짐)";
+  position: fixed; left: 16px; bottom: 16px; z-index: 95; max-width: calc(100% - 32px);
+  padding: 8px 14px; border: 1px dashed var(--green); border-radius: 8px;
+  background: var(--green-tint); color: var(--green); font-size: 13.5px; font-weight: 700; line-height: 1.5;
+  box-shadow: var(--shadow); pointer-events: none;
+}
+
+/* 먼저 결론부터: 번호 붙은 요약 상자 */
+.guide__summary { margin: 0 0 44px; padding: 26px 28px 24px; border-radius: 14px; background: var(--green-tint); }
+.guide__summary h2 { margin-bottom: 14px; font-size: 16px; color: var(--green); }
+.guide__summary ol { counter-reset: gsum; display: grid; gap: 12px; }
+.guide__summary li { counter-increment: gsum; position: relative; padding-left: 36px; font-size: 16.5px; line-height: 1.75; color: var(--ink); }
+.guide__summary li::before {
+  content: counter(gsum); position: absolute; left: 0; top: .15em; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--green); color: #fff; font-size: 13px; font-weight: 700; line-height: 1; display: grid; place-items: center;
+}
+
+/* 본문의 작은 제목(h3)과 순서 목록(ol: 점 대신 번호) */
+.guide .post__body h3 { margin: 32px 0 12px; font-size: 18.5px; }
+.guide .post__body ol { counter-reset: gstep; margin: 0 0 20px; }
+.guide .post__body ol > li { counter-increment: gstep; padding-left: 32px; }
+.guide .post__body ol > li::before {
+  content: counter(gstep); left: 0; top: .3em; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--green); color: #fff; font-size: 12.5px; font-weight: 700; line-height: 1; display: grid; place-items: center;
+}
+
+/* 표 (칸 안의 <small> 은 근거 조문) — 좁은 화면에서 표가 넘치면 표만 옆으로 밀림 */
+.guide__table { margin: 4px 0 24px; overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 2px solid var(--ink); }
+.guide__table table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.65; }
+.guide__table th, .guide__table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.guide__table thead th { background: var(--bg-soft); font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.guide__table tbody th { width: 30%; font-weight: 700; color: var(--ink); }
+.guide__table td small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+
+/* 결정례 상자 */
+.guide__case { margin: 8px 0 28px; padding: 24px 26px 8px; border-left: 3px solid var(--green); border-radius: 0 var(--radius) var(--radius) 0; background: var(--bg-soft); }
+.guide .post__body .guide__case h3 { margin: 0 0 4px; font-size: 18px; }
+.guide__case .guide__src { margin: 0 0 14px; font-size: 14px; color: var(--ink-3); }
+.guide__case p, .guide__case li { font-size: 16px; }
+.guide__case p, .guide__case ul { margin-bottom: 14px; }
+
+/* 자주 묻는 질문 (누르면 펼쳐짐) */
+.guide__faq { margin-top: 56px; }
+.guide__faq h2 { margin-bottom: 14px; font-size: 22px; }
+.guide__faq details { border-top: 1px solid var(--line); }
+.guide__faq details:last-of-type { border-bottom: 1px solid var(--line); }
+.guide__faq summary { position: relative; display: block; padding: 18px 44px 18px 30px; font-size: 17px; font-weight: 600; line-height: 1.6; cursor: pointer; list-style: none; transition: color .2s; }
+.guide__faq summary::-webkit-details-marker { display: none; }
+.guide__faq summary::before { content: "Q"; position: absolute; left: 4px; top: 18px; font-weight: 800; color: var(--green); }
+.guide__faq summary::after { content: "+"; position: absolute; right: 8px; top: 17px; font-size: 22px; font-weight: 400; line-height: 1.3; color: var(--ink-3); }
+.guide__faq details[open] summary::after { content: "\2212"; }
+.guide__faq summary:hover { color: var(--green); }
+.guide__faq details p { padding: 0 8px 22px 30px; font-size: 16px; line-height: 1.8; color: var(--ink-2); }
+
+/* 근거 법령 · 결정례 */
+.guide__basis { margin-top: 40px; padding: 22px 26px; border-radius: var(--radius); background: var(--bg-soft); }
+.guide__basis h2 { margin-bottom: 10px; font-size: 15px; color: var(--ink-2); }
+.guide__basis li { position: relative; padding-left: 14px; font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
+.guide__basis li + li { margin-top: 4px; }
+.guide__basis li::before { content: ""; position: absolute; left: 2px; top: .8em; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); }
+.guide__basis a { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: #c9c6c1; text-underline-offset: 3px; }
+.guide__basis a:hover { color: var(--green); text-decoration-color: currentColor; }
+
+/* 블로그에서 더 읽기 */
+.guide__related { margin-top: 48px; }
+.guide__related h2 { margin-bottom: 12px; font-size: 19px; }
+.guide__related ul { border-top: 1px solid var(--ink); }
+.guide__related li { border-bottom: 1px solid var(--line); }
+.guide__related a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 2px; font-size: 15.5px; font-weight: 500; transition: color .2s; }
+.guide__related a::after { content: "\2197"; flex: none; color: var(--ink-3); transition: color .2s; }
+.guide__related a:hover, .guide__related a:hover::after { color: var(--green); }
+
+/* 목차 · 이전 꼭지 · 다음 꼭지 (링크 수만큼 칸이 나뉨) */
+.guide__pager { margin-top: 40px; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+
+/* 글쓴이 (경력 줄 없이 이름 · 한 줄 소개) */
+.guide__author { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; align-items: center; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.guide__author img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: center 22%; background: #cfd2d5; }
+.guide__author strong { font-size: 17px; }
+.guide__author p { margin-top: 2px; font-size: 14.5px; color: var(--ink-2); }
+.guide__author a { display: inline-block; margin-top: 6px; font-size: 14px; font-weight: 600; color: var(--green); }
+.guide__author a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.guide__note { margin-top: 18px; font-size: 13.5px; line-height: 1.6; color: var(--ink-3); }
+
+/* 세무 가이드 첫 화면: 시리즈 카드 */
+.guide-home { padding: 48px 0 112px; }
+.guide-series { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.guide-series__card {
+  display: flex; flex-direction: column; height: 100%; padding: 26px 28px 24px; background: #fff;
+  border: 1px solid var(--line); border-top: 2px solid var(--ink); border-radius: 0 0 var(--radius) var(--radius);
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.guide-series__card:hover { border-top-color: var(--green); box-shadow: var(--shadow); transform: translateY(-3px); }
+.guide-series__card .tag { align-self: flex-start; }
+.guide-series__card h2 { margin: 14px 0 10px; font-size: 22px; transition: color .2s; }
+.guide-series__card p { font-size: 15.5px; line-height: 1.7; color: var(--ink-2); }
+.guide-series__more { margin-top: auto; padding-top: 20px; font-size: 15px; font-weight: 600; transition: color .2s; }
+.guide-series__card:hover h2, .guide-series__card:hover .guide-series__more { color: var(--green); }
+.guide-home .post__cta { margin-bottom: 0; }
+
+/* 시리즈 목차 (아직 안 쓴 꼭지는 흐리게 + "준비 중") */
+.guide-toc__title { margin: 0 0 12px; font-size: 22px; }
+.guide-toc { border-top: 1px solid var(--ink); }
+.guide-toc li { border-bottom: 1px solid var(--line); }
+.guide-toc__row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 18px 4px; }
+.guide-toc__n { font-size: 14px; font-weight: 700; letter-spacing: .04em; color: var(--green); }
+.guide-toc__row strong { display: block; font-size: 17.5px; font-weight: 700; line-height: 1.45; transition: color .2s; }
+.guide-toc__row em { display: block; margin-top: 2px; font-style: normal; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+.guide-toc__row i { font-style: normal; font-size: 18px; color: var(--ink-3); transition: color .2s, transform .2s; }
+a.guide-toc__row:hover strong, a.guide-toc__row:hover i { color: var(--green); }
+a.guide-toc__row:hover i { transform: translateX(3px); }
+.guide-toc .is-soon .guide-toc__n, .guide-toc .is-soon strong { color: var(--ink-3); }
+.guide-toc .is-soon strong { font-weight: 600; }
+.guide-toc .is-soon i { padding: 2px 8px; border: 1px solid var(--line); border-radius: 5px; font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+
+/* 메인 전문 분야의 비거주자 칸: "가이드 보기 →" (칸 전체를 덮는 .area__link::after 위에 올려 따로 눌리게 함) */
+.area__guide { position: relative; z-index: 1; align-self: flex-start; margin: -4px 0 14px; font-size: 14px; font-weight: 700; color: var(--green); white-space: nowrap; }
+.area__guide:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 860px) {
+  body[data-draft]::after { bottom: 78px; font-size: 12.5px; }  /* 휴대폰의 "상담 문의" 버튼 위 */
+  .guide__summary { margin-bottom: 36px; padding: 22px 20px 20px; }
+  .guide__summary li { font-size: 16px; }
+  .guide__table table { font-size: 14px; }
+  .guide__table th, .guide__table td { padding: 10px; }
+  .guide__case { padding: 20px 18px 6px; }
+  .guide__faq { margin-top: 44px; }
+  .guide__faq summary { padding-right: 36px; font-size: 16px; }
+  .guide__basis { padding: 20px 18px; }
+  .guide__pager { grid-auto-flow: row; }
+  .guide-home { padding: 28px 0 80px; }
+  .guide-series { grid-template-columns: 1fr; gap: 14px; }
+  .guide-toc__row { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; padding: 16px 2px; }
+  .guide-toc__row strong { font-size: 16.5px; }
+}

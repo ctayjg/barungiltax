@@ -9,4 +9,8 @@
   <url><loc>https://barungiltax.com/board?cat=gift</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://barungiltax.com/board?cat=nonresident</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://barungiltax.com/board?cat=appeal</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <!-- 세무 가이드: 꼭지를 공개할 때마다 한 줄씩 추가 -->
+  <url><loc>https://barungiltax.com/guide/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://barungiltax.com/guide/nonresident/</loc><lastmod>2026-12-15</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://barungiltax.com/guide/nonresident/residency</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
