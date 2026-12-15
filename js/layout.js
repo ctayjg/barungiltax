@@ -1,7 +1,7 @@
 /* 모든 페이지 공통: 회사 정보 · 로고 · 상단 메뉴(카테고리) · 푸터 · 모바일 전화 버튼
  *
  * ▶ 전화번호·주소 등 회사 정보는 아래 SITE 한 곳만 고치면 모든 페이지에 반영됩니다.
- * ▶ 메뉴 항목은 아래 MENU 를 고치면 됩니다. */
+ * ▶ 메뉴 항목은 아래 MENU 를 고치면 됩니다. (2026-12-15 개편: 세무사 소개 / 전문 분야 / 세무 가이드 / 중요 처리 사례 / 세무 칼럼 / 오시는 길) */
 (function () {
   'use strict';
 
@@ -21,7 +21,10 @@
     // 상담 문의: 카카오톡 채널 채팅 (모든 "상담 문의" 버튼이 여기로 연결됩니다)
     kakao: 'https://pf.kakao.com/_xfhuEn/chat',
     // 네이버 플레이스: 오시는 길의 "네이버 지도" 버튼에만 사용
-    naverPlace: 'https://map.naver.com/p/entry/place/1731242998?placePath=%2Fhome'
+    naverPlace: 'https://map.naver.com/p/entry/place/1731242998?placePath=%2Fhome',
+    // 세무사 등록번호·사업자등록번호: 받으면 '' 안에 적음. 비어 있으면 화면에 나오지 않음 (푸터·소개 정보표)
+    taxNo: '',
+    bizNo: ''
   };
   SITE.addressFull = SITE.address + ' ' + SITE.addressNote;
   var LINKS = {
@@ -55,28 +58,34 @@
   })();
   var HOME = location.protocol === 'file:' ? ROOT + 'index.html' : ROOT;
   var H = isHome ? '' : HOME; // 메인이 아닌 페이지에서는 메인의 #섹션 으로 이동
+  // 짧은 주소(/about, /areas/transfer): 내 컴퓨터에서 파일을 바로 열었을 때만 .html 을 붙임
+  var EXT = location.protocol === 'file:' ? '.html' : '';
+
+  // 전문 분야 페이지 (2026-12-15 개편: 상속 · 증여세를 한 분야로, 가족 간 거래 추가)
+  var AREAS = [
+    { label: '양도소득세', slug: 'transfer' },
+    { label: '상속 · 증여세', slug: 'inheritance-gift' },
+    { label: '가족 간 거래', slug: 'family' },
+    { label: '비거주자', slug: 'nonresident' },
+    { label: '경정청구 · 조세불복', slug: 'appeal' }
+  ];
 
   var MENU = [
-    { label: '소개', href: H + '#about', key: 'about' },
+    { label: '세무사 소개', href: ROOT + 'about' + EXT, key: 'about' },
     {
       label: '전문 분야', href: H + '#services', key: 'services',
-      sub: [
-        { label: '양도소득세', href: H + '#svc-transfer' },
-        { label: '상속세', href: H + '#svc-inherit' },
-        { label: '증여세', href: H + '#svc-gift' },
-        { label: '비거주자', href: H + '#svc-nonresident' },
-        { label: '경정청구 · 조세불복', href: H + '#svc-appeal' }
-      ]
+      sub: AREAS.map(function (a) { return { label: a.label, href: ROOT + 'areas/' + a.slug + EXT }; })
     },
+    { label: '세무 가이드', href: ROOT + 'guide/' + (EXT ? 'index.html' : ''), key: 'guide' },
+    { label: '중요 처리 사례', href: H + '#cases', key: 'cases' },
     {
-      label: '세무 자료실', href: ROOT + 'board.html', key: 'board',
-      sub: [{ label: '세무 가이드', href: ROOT + 'guide/' }, { label: '전체 보기', href: ROOT + 'board.html' }, { label: '처리 사례', href: ROOT + 'board.html?cat=case' }].concat(
+      label: '세무 칼럼', href: ROOT + 'board.html', key: 'board',
+      sub: [{ label: '전체 보기', href: ROOT + 'board.html' }, { label: '중요 처리 사례', href: ROOT + 'board.html?cat=case' }].concat(
         (window.CATEGORIES || []).map(function (c) {
           return { label: c.name, href: ROOT + 'board.html?cat=' + c.id };
         })
       )
     },
-    { label: '상담', href: H + '#contact', key: 'contact' },
     { label: '오시는 길', href: H + '#location', key: 'location' }
   ];
 
@@ -107,8 +116,10 @@
       '<div class="footer__info">' +
         '<p>' + SITE.addressFull + '</p>' +
         '<p><b>T</b> ' + SITE.phone + '<span class="sep"></span><b>F</b> ' + SITE.fax + '<span class="sep"></span><b>E</b> ' + SITE.email + '</p>' +
-        '<p>대표 세무사 ' + SITE.ceo + '</p>' +
-        '<p class="footer__links"><a href="' + ROOT + 'board.html">세무 자료실</a><a href="' + LINKS.kakao + '" target="_blank" rel="noopener">카카오톡 상담 문의</a><a href="' + LINKS.blog + '" target="_blank" rel="noopener">네이버 블로그</a></p>' +
+        '<p>대표 세무사 ' + SITE.ceo +
+          (SITE.taxNo ? '<span class="sep"></span>세무사 등록번호 ' + SITE.taxNo : '') +
+          (SITE.bizNo ? '<span class="sep"></span>사업자등록번호 ' + SITE.bizNo : '') + '</p>' +
+        '<p class="footer__links"><a href="' + ROOT + 'about' + EXT + '">세무사 소개</a><a href="' + ROOT + 'guide/' + (EXT ? 'index.html' : '') + '">세무 가이드</a><a href="' + ROOT + 'board.html">세무 칼럼</a><a href="' + LINKS.kakao + '" target="_blank" rel="noopener">카카오톡 상담 문의</a><a href="' + LINKS.blog + '" target="_blank" rel="noopener">네이버 블로그</a></p>' +
       '</div>' +
       '<p class="footer__copy">© 2026 ' + SITE.name + '. All rights reserved.</p>' +
     '</div>';
@@ -130,6 +141,10 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-site-link]'), function (el) {
     var v = LINKS[el.getAttribute('data-site-link')];
     if (v) el.setAttribute(el.tagName === 'IFRAME' ? 'src' : 'href', v);
+  });
+  // 값이 있을 때만 보이는 자리: <span data-site-show="taxNo">…</span> (등록번호를 아직 모를 때 숨김)
+  Array.prototype.forEach.call(document.querySelectorAll('[data-site-show]'), function (el) {
+    el.hidden = !SITE[el.getAttribute('data-site-show')];
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-brand]'), function (el) {
     el.innerHTML = el.getAttribute('data-brand') === 'mark' ? MARK : logoHtml();
@@ -167,9 +182,10 @@
   fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="none" d="M12 3.5c-5.2 0-9.5 3.3-9.5 7.4 0 2.6 1.8 4.9 4.4 6.2l-.9 3.3c-.1.4.3.6.6.4l3.9-2.6c.5.1 1 .1 1.5.1 5.2 0 9.5-3.3 9.5-7.4S17.2 3.5 12 3.5Z"/></svg>상담 문의';
   document.body.appendChild(fab);
 
-  // 현재 페이지 메뉴 강조 (자료실 · 세무 가이드 페이지)
-  if (page === 'board' || page === 'post' || page === 'guide') {
-    var cur = header.querySelector('[data-key="board"]');
+  // 현재 페이지 메뉴 강조 (세무 칼럼 · 세무 가이드 · 세무사 소개 · 분야 페이지)
+  var CUR = { board: 'board', post: 'board', guide: 'guide', about: 'about', area: 'services' }[page];
+  if (CUR) {
+    var cur = header.querySelector('[data-key="' + CUR + '"]');
     if (cur) cur.classList.add('is-current');
   }
 

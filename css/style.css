@@ -702,3 +702,238 @@ a.guide-toc__row:hover i { transform: translateX(3px); }
   .guide-toc__row { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; padding: 16px 2px; }
   .guide-toc__row strong { font-size: 16.5px; }
 }
+
+/* =====================================================================
+ * 2026-12-15 개편 (사용자 승인 "지금까지 한 거 홈페이지에 반영해줘")
+ * 첫 화면 대표 세무사 카드·질문으로 찾기 / 전문 분야 "어떤 상황이세요?" 카드 / 세무 가이드 구역 /
+ * 처리 사례 카드(상황·쟁점·근거) / 소개 정보표 / 세무사 소개(/about) / 분야 페이지(/areas/...)
+ * 예전 규칙(.hero__index, .areas, .area, .case)은 지금 메인에서 쓰지 않음
+ * ===================================================================== */
+
+/* ---------- 첫 화면: 오른쪽 카드 윗선 = 큰 문구 윗선, 아랫선 = 버튼 아랫선 (버튼을 왼쪽 칸 맨 아래로) ---------- */
+.hero__text { display: flex; flex-direction: column; }
+.hero__text .hero__actions { margin-top: auto; padding-top: 36px; }
+.hero__inner > .hero-card { grid-column: 2; grid-row: 2; }
+.hero__inner > .ask { grid-column: 1 / -1; grid-row: 3; margin-top: 44px; }
+.hero__inner > * { min-width: 0; }
+
+.hero-card { display: flex; flex-direction: column; padding: 20px 24px 18px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--green); border-radius: 4px 4px 14px 14px; box-shadow: var(--shadow); }
+.hero-card__who { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: center; padding-bottom: 14px; }
+.hero-card__who img { width: 64px; height: 80px; border-radius: 8px; object-fit: cover; object-position: center 18%; background: #cfd2d5; }
+.hero-card__name { font-size: 14px; color: var(--ink-2); }
+.hero-card__name strong { margin-left: 2px; font-size: 20px; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
+.hero-card__role { font-size: 14px; color: var(--ink-2); }
+.hero-card__quote { margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--green); }
+.hero-card__areas { flex: 1; display: flex; flex-direction: column; }
+.hero-card__areas a { flex: 1; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 6px; min-height: 36px; border-top: 1px solid var(--line); }
+.hero-card__areas span { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--green); }
+.hero-card__areas strong { font-size: 16.5px; font-weight: 700; letter-spacing: -.01em; transition: color .2s; }
+.hero-card__areas i { font-style: normal; color: var(--ink-3); transition: transform .2s, color .2s; }
+.hero-card__areas a:hover strong, .hero-card__areas a:hover i { color: var(--green); }
+.hero-card__areas a:hover i { transform: translateX(3px); }
+.hero-card__chips { display: flex; flex-wrap: wrap; gap: 5px; padding-top: 14px; border-top: 1px solid var(--line); }
+.hero-card__chips a { padding: 4px 9px; border-radius: 99px; background: var(--green-tint); color: var(--green); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.hero-card__chips a:last-child { background: var(--bg-soft); color: var(--ink-2); }
+.hero-card__chips a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 질문으로 찾기 (세무 칼럼 검색으로 넘어감) */
+.ask { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px 24px; align-items: center; padding: 22px 26px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+.ask__label { font-size: 16px; font-weight: 700; line-height: 1.45; }
+.ask__field { display: flex; align-items: center; gap: 8px; padding: 5px 5px 5px 20px; border: 1px solid #d3d0cb; border-radius: 99px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.ask__field:focus-within { border-color: var(--green); box-shadow: 0 0 0 3px rgba(31,93,71,.14); }
+.ask__field input { flex: 1 1 0; width: 0; min-width: 0; border: 0; background: none; font: inherit; font-size: 15.5px; color: var(--ink); outline: none; }
+.ask__field input::placeholder { color: var(--ink-3); }
+.ask__field .btn { height: 40px; padding: 0 20px; border-radius: 99px; }
+.ask__chips { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-3); }
+.ask__chips span { margin-right: 4px; }
+.ask__chips a { padding: 4px 11px; border: 1px solid var(--line); border-radius: 99px; font-size: 13.5px; font-weight: 600; color: var(--ink-2); transition: border-color .2s, color .2s; }
+.ask__chips a:hover { border-color: var(--green); color: var(--green); }
+
+/* ---------- 전문 분야: 어떤 상황이세요? (카드 전체 → 분야 페이지, 키워드·관련 칼럼은 따로 눌림) ---------- */
+.svc-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.svc-card { position: relative; display: flex; flex-direction: column; padding: 22px 18px 18px; background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--ink); border-radius: 0 0 var(--radius) var(--radius); scroll-margin-top: calc(var(--header-h) + 40px); transition: border-color .2s, box-shadow .2s, transform .2s; }
+.svc-card:hover, .svc-card:focus-within { border-color: var(--line); border-top-color: var(--green); box-shadow: var(--shadow); transform: translateY(-3px); }
+.svc-card__q { min-height: 4.5em; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--ink-2); }
+.svc-card__num { margin-top: 14px; font-size: 13px; font-weight: 700; letter-spacing: .08em; color: var(--green); }
+.svc-card__title { margin: 2px 0 12px; font-size: 20px; line-height: 1.35; letter-spacing: -.02em; }
+.svc-card__main { transition: color .2s; }
+.svc-card__main::after { content: ""; position: absolute; inset: 0; }
+.svc-card:hover .svc-card__main { color: var(--green); }
+.svc-card__keys { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 14px; }
+.svc-card__keys a { display: inline-block; padding: 4px 9px; border-radius: 6px; background: var(--bg-soft); font-size: 13px; font-weight: 600; line-height: 1.45; color: var(--ink-2); transition: background .2s, color .2s; }
+.svc-card__keys a:hover { background: var(--green-tint); color: var(--green); }
+.svc-card__desc { margin-bottom: 16px; font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
+.svc-card__foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 14px; font-weight: 600; }
+.svc-card__foot a { position: relative; z-index: 1; }
+.svc-card__foot a:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.svc-card__foot b { color: var(--green); font-weight: 700; }
+.svc-card__go { font-weight: 700; color: var(--green); }
+
+/* ---------- 세무 가이드 구역 ---------- */
+.guides { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 64px; align-items: start; }
+.guides__head .lead { margin-bottom: 28px; }
+.guides__box { padding: 22px 28px 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.guides__top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+.guides__top h3 { font-size: 18px; }
+.guides__top h3 a:hover { color: var(--green); }
+.guides__top span { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+.guides__list li > a, .guides__list li > div { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 13px 2px; border-bottom: 1px solid var(--line); }
+.guides__list span { font-size: 13px; font-weight: 700; color: var(--green); }
+.guides__list strong { font-size: 15.5px; font-weight: 600; transition: color .2s; }
+.guides__list i { font-style: normal; font-size: 13px; font-weight: 700; color: var(--green); white-space: nowrap; }
+.guides__list a:hover strong { color: var(--green); }
+.guides__list .is-soon span, .guides__list .is-soon strong, .guides__list .is-soon i { color: var(--ink-3); }
+.guides__list .is-soon i { font-weight: 600; }
+.guides__list .is-more > div { border-bottom: 0; }
+.guides__list .is-more strong { font-size: 14px; font-weight: 500; color: var(--ink-3); }
+
+/* ---------- 처리 사례 카드 (상황 · 쟁점 · 근거) ---------- */
+.case-filter { margin: -20px 0 24px; }
+.case-filter .tab { font-size: 14.5px; padding: 8px 15px; }
+.case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.case-card { display: flex; flex-direction: column; padding: 22px 22px 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.case-card[hidden] { display: none; }
+.case-card__meta { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--ink-3); }
+.case-card__meta b { font-weight: 700; color: var(--green); }
+.case-card h3 { margin: 10px 0 14px; font-size: 17.5px; line-height: 1.45; }
+.case-card dl { display: grid; gap: 8px; margin-bottom: 18px; }
+.case-card dl > div { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; }
+.case-card dt { font-size: 13px; font-weight: 700; line-height: 1.65; color: var(--green); }
+.case-card dd { font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+.case-card__link { margin-top: auto; align-self: flex-start; font-size: 14px; font-weight: 600; }
+.case-card__link:hover { color: var(--green); }
+
+/* ---------- 소개 정보표 ---------- */
+.facts { margin-top: 64px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.facts > div { padding: 18px 24px 4px 0; }
+.facts dt { font-size: 13.5px; font-weight: 700; color: var(--green); }
+.facts dd { margin-top: 6px; font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+.facts dd a { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: #c9c6c1; text-underline-offset: 3px; }
+.facts dd a:hover { color: var(--green); text-decoration-color: currentColor; }
+
+/* 세무 칼럼 검색에서 찾는 글이 없을 때의 카카오톡 링크 */
+.empty a { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- 세무사 소개 페이지 (/about) · 분야 페이지 (/areas/...) 공통 ---------- */
+.area-hero { background: var(--bg-soft); padding: calc(var(--header-h) + 44px) 0 72px; }
+.area-hero__inner { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: end; }
+.area-hero .crumb { margin-bottom: 26px; }
+.area-hero__title { font-size: clamp(30px, 3.4vw, 42px); font-weight: 700; line-height: 1.32; letter-spacing: -.03em; }
+.area-hero__desc { margin-top: 18px; max-width: 580px; font-size: 17px; color: var(--ink-2); }
+.area-hero__actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px; }
+.side-card { padding: 20px 24px 8px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--green); border-radius: 4px 4px 14px 14px; box-shadow: var(--shadow); }
+.side-card .hero-card__who { padding-bottom: 12px; }
+.side-card dl > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.side-card dt { font-weight: 600; }
+.side-card dd { font-weight: 700; color: var(--green); text-align: right; }
+.side-card dd.is-soon { font-weight: 600; color: var(--ink-3); }
+.side-card dd a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.area-sec + .area-sec { margin-top: 64px; }
+.area-h2 { margin-bottom: 20px; font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+.area-h2 small { margin-left: 10px; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--ink-3); }
+.who-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.who-list li { padding: 9px 18px; border-radius: 99px; background: var(--bg-soft); font-size: 15px; font-weight: 600; }
+.work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: work; }
+.work-card { display: flex; flex-direction: column; padding: 22px 20px 20px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); counter-increment: work; }
+.work-card::before { content: counter(work); font-size: 13px; font-weight: 700; color: var(--green); }
+.work-card h3 { margin: 6px 0 8px; font-size: 18px; }
+.work-card p { font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
+.work-card a { margin-top: auto; padding-top: 12px; font-size: 14px; font-weight: 700; color: var(--green); }
+.work-card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.key-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.key-list a { padding: 6px 13px; border-radius: 6px; background: #fff; border: 1px solid var(--line); font-size: 14.5px; font-weight: 600; color: var(--ink-2); transition: border-color .2s, color .2s; }
+.key-list a:hover { border-color: var(--green); color: var(--green); }
+.area-sec .guide__related { margin-top: 30px; }
+.area-sec .guide__related a span { flex: none; font-size: 13.5px; font-weight: 400; color: var(--ink-3); }
+.area-toc .guide-toc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.area-toc .guide-toc__row { padding: 13px 2px; }
+.area-toc .guide-toc__row strong { font-size: 16px; }
+.area-toc .guide-toc__row em { display: none; }
+.area-toc__more { margin-top: 16px; }
+.area-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.area-split .case-grid { grid-template-columns: 1fr; }
+.area-split .guide__faq { margin-top: 0; }
+.area-faq__note { margin-top: 14px; font-size: 13.5px; line-height: 1.6; color: var(--ink-3); }
+.area-cta { margin-top: 72px; }
+.area-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.area-list a { display: block; height: 100%; padding: 22px 24px; background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--ink); border-radius: 0 0 var(--radius) var(--radius); transition: border-color .2s, box-shadow .2s; }
+.area-list a:hover { border-top-color: var(--green); box-shadow: var(--shadow); }
+.area-list b { font-size: 13px; color: var(--green); }
+.area-list strong { display: block; margin: 2px 0 8px; font-size: 19px; }
+.area-list p { font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
+.about-page .about { margin-top: 0; }
+
+/* 세무사 소개 페이지 (/about) */
+.area-hero--plain .area-hero__inner { grid-template-columns: 1fr; }
+.about-info { margin-top: 0; max-width: 880px; }
+.about-info > div { grid-template-columns: 140px minmax(0, 1fr); padding: 18px 2px; }
+.about-info dd a { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: #c9c6c1; text-underline-offset: 3px; }
+.about-info dd a:hover { color: var(--green); text-decoration-color: currentColor; }
+.area-sec .guide__related h3 { margin-bottom: 12px; font-size: 19px; }
+@media (max-width: 860px) {
+  .about-info > div { grid-template-columns: 96px minmax(0, 1fr); }
+}
+
+/* ---------- 넓이별 ---------- */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .nav__link { padding: 8px 10px; }
+}
+@media (min-width: 701px) and (max-width: 860px) {
+  .nav { font-size: 14.5px; }
+  .nav__link { padding: 8px 6px; }
+}
+/* 701~780px: 메뉴 6개("중요 처리 사례" 포함)와 상담 문의 버튼이 한 줄에 들어가도록 조금 더 좁힘 */
+@media (min-width: 701px) and (max-width: 780px) {
+  .nav { font-size: 14px; }
+  .nav__link { padding: 8px 4px; }
+}
+@media (max-width: 1024px) {
+  .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guides { gap: 40px; }
+}
+@media (max-width: 860px) {
+  .hero__inner > .hero-card { grid-column: 1; grid-row: 3; margin-top: 36px; }
+  .hero__inner > .ask { grid-row: 4; margin-top: 14px; }
+  .hero-card { padding: 16px 18px 14px; }
+  .hero-card__areas { display: none; } /* 휴대폰: 바로 아래 "어떤 상황이세요?" 카드가 이어지므로 카드는 짧게 */
+  .hero-card__who { padding-bottom: 12px; }
+  .ask { grid-template-columns: 1fr; padding: 18px; }
+  .ask__label br { display: none; }
+  .ask__chips { grid-column: 1; }
+  .ask__field input { font-size: 15px; }
+  .svc-grid { grid-template-columns: 1fr; gap: 12px; }
+  .svc-card { padding: 20px 18px 16px; }
+  .svc-card__q { min-height: 0; }
+  .svc-card__foot { flex-direction: row; flex-wrap: wrap; gap: 6px 16px; }
+  .guides { grid-template-columns: 1fr; gap: 28px; }
+  .guides__box { padding: 18px 18px 6px; }
+  .guides__list li > a, .guides__list li > div { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .case-filter { flex-wrap: nowrap; overflow-x: auto; margin: -12px -20px 18px; padding: 0 20px 4px; scrollbar-width: none; }
+  .case-filter::-webkit-scrollbar { display: none; }
+  .case-filter .tab { flex: none; }
+  .case-grid { grid-template-columns: 1fr; gap: 12px; }
+  .facts { grid-template-columns: 1fr; margin-top: 40px; }
+  .facts > div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .facts dd { margin-top: 0; }
+  .area-hero { padding: calc(var(--header-h) + 28px) 0 52px; }
+  .area-hero__inner { grid-template-columns: 1fr; gap: 32px; }
+  .area-hero__title { font-size: clamp(26px, 7vw, 32px); }
+  .area-hero__desc { font-size: 16px; }
+  .area-hero__actions .btn { flex: 1 1 150px; }
+  .area-sec + .area-sec { margin-top: 48px; }
+  .area-h2 { font-size: 22px; }
+  .who-list li { padding: 8px 14px; font-size: 14.5px; }
+  .work-grid { grid-template-columns: 1fr; gap: 10px; }
+  .area-toc .guide-toc { grid-template-columns: 1fr; }
+  .area-split { grid-template-columns: 1fr; gap: 44px; }
+  .area-list { grid-template-columns: 1fr; }
+  .area-cta { margin-top: 52px; }
+}
+@media (max-width: 700px) {
+  .nav { position: relative; min-width: 0; font-size: 14.5px; }
+  .nav__list { gap: 14px; justify-content: flex-start; padding-right: 24px; }
+  .nav::after { content: ""; position: absolute; top: 0; right: 0; bottom: 2px; width: 28px; background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff); pointer-events: none; }
+}

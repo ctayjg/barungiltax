@@ -2,11 +2,19 @@
 <!-- 검색엔진에 알려 주는 홈페이지 페이지 목록. 네이버 서치어드바이저·구글 서치 콘솔에 https://barungiltax.com/sitemap.xml 로 제출 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://barungiltax.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <!-- 세무사 소개 · 전문 분야 페이지 (2026-12-15 추가) -->
+  <url><loc>https://barungiltax.com/about</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://barungiltax.com/areas/transfer</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://barungiltax.com/areas/inheritance-gift</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://barungiltax.com/areas/family</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://barungiltax.com/areas/nonresident</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://barungiltax.com/areas/appeal</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <!-- 세무 칼럼 -->
   <url><loc>https://barungiltax.com/board</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://barungiltax.com/board?cat=case</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://barungiltax.com/board?cat=transfer</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://barungiltax.com/board?cat=inherit</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://barungiltax.com/board?cat=gift</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://barungiltax.com/board?cat=family</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://barungiltax.com/board?cat=nonresident</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://barungiltax.com/board?cat=appeal</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <!-- 세무 가이드: 꼭지를 공개할 때마다 한 줄씩 추가 -->
