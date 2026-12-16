@@ -102,14 +102,15 @@
           </div>
         </div>
         <aside class="hero-card" aria-label="대표 세무사와 전문 분야">
-          <div class="hero-card__who">
-            <img src="assets/profile.jpg" alt="양정길 세무사" width="64" height="80">
+          <!-- 이름·직함·문구를 누르면 세무사 소개(about)로 감 (2026-12-15 사용자 요청). 사진은 2026-12-16 사용자 요청으로 뺌(글자만) -->
+          <a class="hero-card__who" href="about">
             <div>
               <p class="hero-card__name">세무사 <strong>양정길</strong></p>
               <p class="hero-card__role">바른길세무회계 대표 세무사</p>
               <p class="hero-card__quote">“모든 상담은 대표 세무사가 직접 합니다.”</p>
             </div>
-          </div>
+            <i aria-hidden="true">→</i>
+          </a>
           <nav class="hero-card__areas" aria-label="전문 분야 바로가기">
             <a href="areas/transfer"><span>01</span><strong>양도소득세</strong><i aria-hidden="true">→</i></a>
             <a href="areas/inheritance-gift"><span>02</span><strong>상속 · 증여세</strong><i aria-hidden="true">→</i></a>
@@ -117,7 +118,7 @@
             <a href="areas/nonresident"><span>04</span><strong>비거주자</strong><i aria-hidden="true">→</i></a>
             <a href="areas/appeal"><span>05</span><strong>경정청구 · 조세불복</strong><i aria-hidden="true">→</i></a>
           </nav>
-          <p class="hero-card__chips"><a href="board.html">직접 쓴 세무칼럼 <b data-count="all"></b>편</a><a href="guide/">세무 가이드 연재 중</a><a href="#location">강남역 5번 출구</a></p>
+          <p class="hero-card__chips"><a href="board.html">직접 쓴 세무칼럼 <b data-count="all"></b>편</a><a href="guide/">세무 정보 연재 중</a><a href="#location">강남역 5번 출구</a></p>
         </aside>
         <!-- 질문으로 찾기: 세무 칼럼(board.html)에서 낱말이 많이 맞는 글부터 보여 줌 (js/board.js 의 matcher). "자주 찾는 말"은 KEYWORDS 규칙으로 찾음 -->
         <form class="ask" action="board.html" method="get" role="search">
@@ -139,7 +140,7 @@
         <div class="section__head">
           <p class="label">전문 분야</p>
           <h2 class="title">어떤 상황이세요?</h2>
-          <p class="lead">양도, 상속, 증여, 가족 간 거래, 비거주자, 경정청구·조세불복. 상황을 고르시면 그 분야의 가이드와 중요 처리 사례, 칼럼을 한 페이지에 모아 보여 드립니다.</p>
+          <p class="lead">양도, 상속, 증여, 가족 간 거래, 비거주자, 경정청구·조세불복. 상황을 고르시면 그 분야의 세무 정보와 중요 처리 사례, 칼럼을 한 페이지에 모아 보여 드립니다.</p>
         </div>
         <ul class="svc-grid">
           <li class="svc-card" id="svc-transfer">
@@ -172,7 +173,7 @@
             <h3 class="svc-card__title"><a class="svc-card__main" href="areas/nonresident">비거주자</a></h3>
             <ul class="svc-card__keys"><li><a href="board.html?q=거주자%20판정">거주자 판정</a></li><li><a href="board.html?q=해외이주%20비과세">해외이주 비과세</a></li><li><a href="board.html?q=양도신고확인서">양도신고확인서</a></li><li><a href="board.html?q=매각자금확인서">매각자금확인서</a></li></ul>
             <p class="svc-card__desc">거주자·비거주자 판정부터 비과세 특례 적용 가능성을 검토하고, 신고부터 매각 대금의 해외 송금까지 한 번에 해결합니다.</p>
-            <p class="svc-card__foot"><a href="guide/nonresident/">세무 가이드 보기 →</a><a href="board.html?cat=nonresident">관련 칼럼 <b data-count="nonresident"></b>편 →</a><span class="svc-card__go" aria-hidden="true">분야 페이지 →</span></p>
+            <p class="svc-card__foot"><a href="guide/nonresident/">세무 정보 보기 →</a><a href="board.html?cat=nonresident">관련 칼럼 <b data-count="nonresident"></b>편 →</a><span class="svc-card__go" aria-hidden="true">분야 페이지 →</span></p>
           </li>
           <li class="svc-card" id="svc-appeal">
             <p class="svc-card__q">세금을 더 냈거나, 과세 통지를 받으셨나요?</p>
@@ -186,19 +187,19 @@
       </div>
     </section>
 
-    <!-- 세무 가이드: 꼭지를 공개할 때마다 아래 줄을 "준비 중" → 링크로 바꿀 것 (guide/nonresident/index.html, areas/nonresident.html 과 함께) -->
+    <!-- 세무 정보(2026-12-16 "세무 가이드"에서 이름만 바꿈, 폴더·주소는 guide 그대로): 꼭지를 공개할 때마다 아래 줄을 "준비 중" → 링크로 바꿀 것 (guide/nonresident/index.html, areas/nonresident.html 과 함께) -->
     <section class="section section--soft" id="guides">
       <div class="container guides">
         <div class="guides__head">
-          <p class="label">세무 가이드</p>
-          <h2 class="title">질문 하나에<br>한 페이지로 정리합니다</h2>
-          <p class="lead">제가 법령과 결정례 원문을 확인해 쓰고, 글마다 기준일을 적어 둡니다. 법이 바뀌면 고칩니다.</p>
-          <a class="btn btn--outline btn--sm" href="guide/">세무 가이드 전체 보기 →</a>
+          <p class="label">세무 정보</p>
+          <h2 class="title">알아 두면 도움이 되는<br>세금 정보를 정리합니다</h2>
+          <p class="lead">양도·상속·증여·비거주자 세금에서 자주 받는 질문을 주제별로 묶고, 질문마다 결론과 법령·결정례 근거를 함께 담았습니다.</p>
+          <a class="btn btn--outline btn--sm" href="guide/">세무 정보 전체 보기 →</a>
         </div>
         <div class="guides__box">
           <div class="guides__top">
-            <h3><a href="guide/nonresident/">비거주자 국내 부동산 양도소득세 가이드</a></h3>
-            <span>전체 11편 · 2026.12.15. 기준</span>
+            <h3><a href="guide/nonresident/">비거주자 국내 부동산 양도소득세</a></h3>
+            <span>전체 11편</span>
           </div>
           <ol class="guides__list">
             <li><a href="guide/nonresident/residency"><span>01</span><strong>나는 거주자일까, 비거주자일까?</strong><i>읽기 →</i></a></li>
@@ -213,7 +214,7 @@
     </section>
 
     <!-- 처리 사례 (2026-12-15 개편): 블로그 사례 글 가운데 세무사가 직접 처리했다고 쓴 글만 골라 상황·쟁점·근거로 짧게 정리.
-         금액·결과는 적지 않음(광고 규정). 자세한 이야기는 블로그 원문으로. 분야 단추는 js/main.js -->
+         굵은 제목은 그 사건의 결과(2026-12-16 사용자 요청, 블로그 원문에 적힌 결과만). 금액은 적지 않음(광고 규정). 자세한 이야기는 블로그 원문으로. 분야 단추는 js/main.js -->
     <section class="section" id="cases">
       <div class="container">
         <div class="section__head section__head--row">
@@ -228,7 +229,7 @@
         <ul class="case-grid" id="caseCards">
           <li class="case-card" data-area="transfer">
             <p class="case-card__meta"><b>양도소득세</b><time>2025.07</time></p>
-            <h3>조정대상지역 주택, 2년을 살지 못하고 팔아도 비과세가 되는지</h3>
+            <h3>근무상 형편 특례로, 2년을 살지 않고도 비과세를 인정받았습니다</h3>
             <dl>
               <div><dt>상황</dt><dd>서울 아파트를 산 지 1년 4개월 만에 다른 지역으로 발령이 나, 가족과 함께 이사하며 팔게 되었습니다.</dd></div>
               <div><dt>쟁점</dt><dd>취득할 때 조정대상지역이라 2년 거주 요건이 있는 주택을, 2년을 채우지 못하고 팔아도 1세대 1주택 비과세가 되는지</dd></div>
@@ -238,7 +239,7 @@
           </li>
           <li class="case-card" data-area="inherit">
             <p class="case-card__meta"><b>상속 · 증여세</b><time>2026.07</time></p>
-            <h3>성인 자녀에게 10년간 보낸 돈, 사전증여인지 생활비인지</h3>
+            <h3>10년간 보낸 돈 전액을 생활비로 인정받아, 증여세·상속세 과세를 막았습니다</h3>
             <dl>
               <div><dt>상황</dt><dd>상속세 세무조사에서, 돌아가신 분이 40대 자녀에게 10년 동안 매달 보낸 돈이 사전증여로 지적되었습니다.</dd></div>
               <div><dt>쟁점</dt><dd>성인 자녀에게 준 돈도 증여세가 없는 ‘피부양자의 생활비’로 볼 수 있는지</dd></div>
@@ -248,7 +249,7 @@
           </li>
           <li class="case-card" data-area="inherit">
             <p class="case-card__meta"><b>상속 · 증여세</b><time>2026.06</time></p>
-            <h3>10년을 계속 함께 살지 못했는데, 동거주택 상속공제가 되는지</h3>
+            <h3>떨어져 산 기간이 있어도, 동거주택 상속공제를 적용받았습니다</h3>
             <dl>
               <div><dt>상황</dt><dd>상속인이 전국으로 발령이 나는 직장에 다녀, 돌아가신 분과 떨어져 산 기간이 있었습니다.</dd></div>
               <div><dt>쟁점</dt><dd>10년 이상 계속 동거해야 받는 동거주택 상속공제를, 떨어져 산 기간이 있어도 받을 수 있는지</dd></div>
@@ -258,7 +259,7 @@
           </li>
           <li class="case-card" data-area="family">
             <p class="case-card__meta"><b>가족 간 거래</b><time>2026.06</time></p>
-            <h3>조정대상지역 주택을 가족에게 증여할 때, 취득세 중과를 피할 수 있는지</h3>
+            <h3>양도 후 증여로 순서를 바꿔 취득세 중과를 피하고, 전체 세금을 줄였습니다</h3>
             <dl>
               <div><dt>상황</dt><dd>두 채 가운데 한 채를 먼저 증여하고, 남은 한 채를 1주택 비과세로 팔 계획이었습니다.</dd></div>
               <div><dt>쟁점</dt><dd>먼저 증여하면 남은 집은 비과세가 되지만, 증여받는 쪽의 취득세가 중과됩니다. 양도와 증여 가운데 무엇을 먼저 할지</dd></div>
@@ -268,7 +269,7 @@
           </li>
           <li class="case-card" data-area="nonresident">
             <p class="case-card__meta"><b>비거주자</b><time>2026.07</time></p>
-            <h3>출국 후 2년이 지난 영주권자, 현지이주로 비과세를 받을 수 있는지</h3>
+            <h3>현지이주로 인정받아 비과세를 받고, 매각자금확인서로 해외 송금까지 마쳤습니다</h3>
             <dl>
               <div><dt>상황</dt><dd>미국 영주권자가 출국한 지 약 3년 뒤 한국 집을 팔고, 매각대금을 해외로 가져가려 했습니다.</dd></div>
               <div><dt>쟁점</dt><dd>영주권을 얻은 날부터 2년 안이면 비과세가 되는 ‘현지이주’에 해당하는지, 매각자금확인서를 받아 송금할 수 있는지</dd></div>
@@ -278,7 +279,7 @@
           </li>
           <li class="case-card" data-area="appeal">
             <p class="case-card__meta"><b>경정청구 · 조세불복</b><time>2025.10</time></p>
-            <h3>3년만 직접 농사지은 농지, 자경감면을 경정청구로 받을 수 있는지</h3>
+            <h3>경정청구가 인용되어, 이미 낸 양도소득세 전액을 환급받았습니다</h3>
             <dl>
               <div><dt>상황</dt><dd>8년이 아닌 3년 동안 농지 소재지에 살며 직접 농사지은 땅을 팔고, 이미 양도소득세를 신고·납부한 뒤였습니다.</dd></div>
               <div><dt>쟁점</dt><dd>경영이양 직접지불보조금 대상 농지를 한국농어촌공사에 판 경우, 3년 재촌·자경만으로 감면되는지</dd></div>
@@ -319,7 +320,7 @@
           <div><dt>자격</dt><dd>세무사<span data-site-show="taxNo" hidden> · 등록번호 <span data-site="taxNo"></span></span></dd></div>
           <div><dt>사무소</dt><dd>바른길세무회계 · 서울 서초구 (강남역 5번 출구)</dd></div>
           <div><dt>주로 다루는 일</dt><dd>양도 · 상속 · 증여 · 가족 간 거래 · 비거주자 · 경정청구 · 조세불복</dd></div>
-          <div><dt>직접 쓴 글</dt><dd><a href="board.html">세무칼럼 <b data-count="all"></b>편</a> · <a href="guide/">세무 가이드 연재 중</a></dd></div>
+          <div><dt>직접 쓴 글</dt><dd><a href="board.html">세무칼럼 <b data-count="all"></b>편</a> · <a href="guide/">세무 정보 연재 중</a></dd></div>
         </dl>
       </div>
     </section>

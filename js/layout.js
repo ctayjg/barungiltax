@@ -1,7 +1,7 @@
 /* 모든 페이지 공통: 회사 정보 · 로고 · 상단 메뉴(카테고리) · 푸터 · 모바일 전화 버튼
  *
  * ▶ 전화번호·주소 등 회사 정보는 아래 SITE 한 곳만 고치면 모든 페이지에 반영됩니다.
- * ▶ 메뉴 항목은 아래 MENU 를 고치면 됩니다. (2026-12-15 개편: 세무사 소개 / 전문 분야 / 세무 가이드 / 중요 처리 사례 / 세무 칼럼 / 오시는 길) */
+ * ▶ 메뉴 항목은 아래 MENU 를 고치면 됩니다. (2026-12-15 개편: 세무사 소개 / 전문 분야 / 세무 정보 / 중요 처리 사례 / 세무 칼럼 / 오시는 길) */
 (function () {
   'use strict';
 
@@ -50,7 +50,7 @@
   var page = document.body.getAttribute('data-page');
   var isHome = page === 'home';
   // 사이트 맨 위 주소: 이 파일(js/layout.js)의 주소에서 계산합니다.
-  // 세무 가이드처럼 폴더 안에 있는 페이지(/guide/...)에서도 메뉴·로고·푸터 링크가 맞게 갑니다.
+  // 세무 정보처럼 폴더 안에 있는 페이지(/guide/...)에서도 메뉴·로고·푸터 링크가 맞게 갑니다.
   var ROOT = (function () {
     var s = document.currentScript && document.currentScript.src;
     var m = s && s.match(/^(.*\/)js\/layout\.js(?:[?#].*)?$/);
@@ -76,7 +76,7 @@
       label: '전문 분야', href: H + '#services', key: 'services',
       sub: AREAS.map(function (a) { return { label: a.label, href: ROOT + 'areas/' + a.slug + EXT }; })
     },
-    { label: '세무 가이드', href: ROOT + 'guide/' + (EXT ? 'index.html' : ''), key: 'guide' },
+    { label: '세무 정보', href: ROOT + 'guide/' + (EXT ? 'index.html' : ''), key: 'guide' },
     { label: '중요 처리 사례', href: H + '#cases', key: 'cases' },
     {
       label: '세무 칼럼', href: ROOT + 'board.html', key: 'board',
@@ -119,7 +119,7 @@
         '<p>대표 세무사 ' + SITE.ceo +
           (SITE.taxNo ? '<span class="sep"></span>세무사 등록번호 ' + SITE.taxNo : '') +
           (SITE.bizNo ? '<span class="sep"></span>사업자등록번호 ' + SITE.bizNo : '') + '</p>' +
-        '<p class="footer__links"><a href="' + ROOT + 'about' + EXT + '">세무사 소개</a><a href="' + ROOT + 'guide/' + (EXT ? 'index.html' : '') + '">세무 가이드</a><a href="' + ROOT + 'board.html">세무 칼럼</a><a href="' + LINKS.kakao + '" target="_blank" rel="noopener">카카오톡 상담 문의</a><a href="' + LINKS.blog + '" target="_blank" rel="noopener">네이버 블로그</a></p>' +
+        '<p class="footer__links"><a href="' + ROOT + 'about' + EXT + '">세무사 소개</a><a href="' + ROOT + 'guide/' + (EXT ? 'index.html' : '') + '">세무 정보</a><a href="' + ROOT + 'board.html">세무 칼럼</a><a href="' + LINKS.kakao + '" target="_blank" rel="noopener">카카오톡 상담 문의</a><a href="' + LINKS.blog + '" target="_blank" rel="noopener">네이버 블로그</a></p>' +
       '</div>' +
       '<p class="footer__copy">© 2026 ' + SITE.name + '. All rights reserved.</p>' +
     '</div>';
@@ -182,7 +182,7 @@
   fab.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" stroke="none" d="M12 3.5c-5.2 0-9.5 3.3-9.5 7.4 0 2.6 1.8 4.9 4.4 6.2l-.9 3.3c-.1.4.3.6.6.4l3.9-2.6c.5.1 1 .1 1.5.1 5.2 0 9.5-3.3 9.5-7.4S17.2 3.5 12 3.5Z"/></svg>상담 문의';
   document.body.appendChild(fab);
 
-  // 현재 페이지 메뉴 강조 (세무 칼럼 · 세무 가이드 · 세무사 소개 · 분야 페이지)
+  // 현재 페이지 메뉴 강조 (세무 칼럼 · 세무 정보 · 세무사 소개 · 분야 페이지)
   var CUR = { board: 'board', post: 'board', guide: 'guide', about: 'about', area: 'services' }[page];
   if (CUR) {
     var cur = header.querySelector('[data-key="' + CUR + '"]');

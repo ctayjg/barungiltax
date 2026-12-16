@@ -357,6 +357,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .post__title { font-size: 34px; font-weight: 700; line-height: 1.4; margin: 16px 0 14px; }
 .post__meta { display: flex; gap: 14px; font-size: 14px; color: var(--ink-3); }
 .post__meta span::before { content: "·"; margin-right: 14px; }
+.post__meta span:first-child::before { content: none; margin: 0; } /* 2026-12-16: 세무 정보 글에서 기준일을 빼면 이름이 맨 앞에 옴 */
 .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; margin-bottom: 36px; }
 .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video--empty { background: var(--bg-soft); border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink-3); text-align: center; font-size: 15px; }
@@ -718,10 +719,15 @@ a.guide-toc__row:hover i { transform: translateX(3px); }
 .hero__inner > * { min-width: 0; }
 
 .hero-card { display: flex; flex-direction: column; padding: 20px 24px 18px; background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--green); border-radius: 4px 4px 14px 14px; box-shadow: var(--shadow); }
-.hero-card__who { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: center; padding-bottom: 14px; }
-.hero-card__who img { width: 64px; height: 80px; border-radius: 8px; object-fit: cover; object-position: center 18%; background: #cfd2d5; }
+/* 대표 세무사 이름·직함·문구: 누르면 세무사 소개(about)로 감 (2026-12-15 사용자 요청). 사진은 2026-12-16 사용자 요청으로 뺌(글자만) */
+.hero-card__who { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding-bottom: 14px; }
+.hero-card__who i { font-style: normal; color: var(--ink-3); transition: transform .2s, color .2s; }
+.hero-card__who:hover .hero-card__name strong, .hero-card__who:hover i { color: var(--green); }
+.hero-card__who:hover i { transform: translateX(3px); }
+.hero-card__role { text-wrap: balance; }
+.hero-card__quote { text-wrap: pretty; }
 .hero-card__name { font-size: 14px; color: var(--ink-2); }
-.hero-card__name strong { margin-left: 2px; font-size: 20px; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
+.hero-card__name strong { margin-left: 2px; font-size: 20px; font-weight: 700; letter-spacing: .04em; color: var(--ink); transition: color .2s; }
 .hero-card__role { font-size: 14px; color: var(--ink-2); }
 .hero-card__quote { margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--green); }
 .hero-card__areas { flex: 1; display: flex; flex-direction: column; }
@@ -771,7 +777,7 @@ a.guide-toc__row:hover i { transform: translateX(3px); }
 
 /* ---------- 세무 가이드 구역 ---------- */
 .guides { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 64px; align-items: start; }
-.guides__head .lead { margin-bottom: 28px; }
+.guides__head .lead { margin-bottom: 28px; text-wrap: pretty; }
 .guides__box { padding: 22px 28px 10px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
 .guides__top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
 .guides__top h3 { font-size: 18px; }
