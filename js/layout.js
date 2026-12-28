@@ -24,7 +24,9 @@
     naverPlace: 'https://map.naver.com/p/entry/place/1731242998?placePath=%2Fhome',
     // 세무사 등록번호·사업자등록번호: 받으면 '' 안에 적음. 비어 있으면 화면에 나오지 않음 (푸터·소개 정보표)
     taxNo: '',
-    bizNo: ''
+    bizNo: '',
+    // 방문 통계(구글 애널리틱스) 측정 ID: 'G-'로 시작하는 값을 '' 안에 적으면 켜짐. 비어 있으면 집계하지 않음
+    gaId: 'G-25CPMZEX6R'
   };
   SITE.addressFull = SITE.address + ' ' + SITE.addressNote;
   var LINKS = {
@@ -38,6 +40,31 @@
     googleMap: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(SITE.address)
   };
   window.SITE = SITE;
+
+  /* ---------- 방문 통계 (구글 애널리틱스) ----------
+   * SITE.gaId 에 측정 ID를 적으면 켜집니다. 실제 홈페이지 주소(barungiltax.com)에서만 집계하고,
+   * 내 컴퓨터 미리보기(localhost)·관리자 화면·공유 링크에서는 집계하지 않습니다.
+   * 카카오톡 상담 문의 버튼을 누르면 'kakao_consult' 이벤트로 따로 셉니다 (place = 어느 구역의 버튼인지). */
+  var TRACK = /^G-[A-Z0-9]+$/.test(SITE.gaId) && /(^|\.)barungiltax\.com$/.test(location.hostname);
+  if (TRACK) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', SITE.gaId);
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + SITE.gaId;
+    document.head.appendChild(gaScript);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.href.indexOf('pf.kakao.com') < 0) return;
+      var sec = a.closest('section[id]');
+      var place = a.classList.contains('call-fab') ? 'mobile_button'
+        : a.closest('.header') ? 'header' : a.closest('.footer') ? 'footer'
+        : sec ? sec.id : (document.body.getAttribute('data-page') || 'page');
+      window.gtag('event', 'kakao_consult', { place: place });
+    });
+  }
 
   /* ---------- 로고 (명함의 심볼을 그대로 옮긴 것) ---------- */
   var MARK = '<svg class="logo__mark" viewBox="0 0 658 658" fill="none" stroke="currentColor" stroke-width="42" aria-hidden="true">' +
@@ -119,7 +146,7 @@
         '<p>대표 세무사 ' + SITE.ceo +
           (SITE.taxNo ? '<span class="sep"></span>세무사 등록번호 ' + SITE.taxNo : '') +
           (SITE.bizNo ? '<span class="sep"></span>사업자등록번호 ' + SITE.bizNo : '') + '</p>' +
-        '<p class="footer__links"><a href="' + ROOT + 'about' + EXT + '">세무사 소개</a><a href="' + ROOT + 'guide/' + (EXT ? 'index.html' : '') + '">세무 정보</a><a href="' + ROOT + 'board.html">세무 칼럼</a><a href="' + LINKS.kakao + '" target="_blank" rel="noopener">카카오톡 상담 문의</a><a href="' + LINKS.blog + '" target="_blank" rel="noopener">네이버 블로그</a></p>' +
+        '<p class="footer__links"><a href="' + ROOT + 'about' + EXT + '">세무사 소개</a><a href="' + ROOT + 'guide/' + (EXT ? 'index.html' : '') + '">세무 정보</a><a href="' + ROOT + 'board.html">세무 칼럼</a><a href="' + LINKS.kakao + '" target="_blank" rel="noopener">카카오톡 상담 문의</a><a href="' + LINKS.blog + '" target="_blank" rel="noopener">네이버 블로그</a><a href="' + ROOT + 'privacy' + EXT + '"><b>개인정보처리방침</b></a></p>' +
       '</div>' +
       '<p class="footer__copy">© 2026 ' + SITE.name + '. All rights reserved.</p>' +
     '</div>';
