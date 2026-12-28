@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>비거주자 양도소득세 세율과 공제: 거주자와 같은 것, 다른 것 | 바른길세무회계 양정길 세무사</title>
+  <meta name="description" content="비거주자도 국내 부동산 양도소득세를 거주자와 같은 세율로 계산합니다. 기본공제와 일반 장기보유특별공제는 받지만 1세대 1주택 공제는 받지 못하는 점, 다주택 중과, 2027·2028년 개정 내용을 조문과 해석례로 정리했습니다.">
+  <link rel="canonical" href="https://barungiltax.com/guide/nonresident/rates-deductions">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="바른길세무회계">
+  <meta property="og:title" content="비거주자의 세율과 공제, 거주자와 무엇이 같고 무엇이 다를까?">
+  <meta property="og:description" content="세율은 거주자와 같고, 1세대 1주택 장기보유특별공제는 받지 못합니다. 기본공제, 다주택 중과, 2027·2028년 개정 내용 정리">
+  <meta property="og:url" content="https://barungiltax.com/guide/nonresident/rates-deductions">
+  <meta property="og:image" content="https://barungiltax.com/assets/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- 검색엔진·AI가 읽는 글 정보 (화면에는 보이지 않음). 자주 묻는 질문을 고치면 아래 FAQPage 도 같이 고칠 것 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://barungiltax.com/guide/nonresident/rates-deductions#article",
+        "headline": "비거주자의 세율과 공제, 거주자와 무엇이 같고 무엇이 다를까?",
+        "description": "비거주자도 국내 부동산 양도소득세를 거주자와 같은 세율로 계산합니다. 기본공제와 일반 장기보유특별공제는 받지만 1세대 1주택 공제는 받지 못하는 점, 다주택 중과, 2027·2028년 개정 내용을 조문과 해석례로 정리했습니다.",
+        "inLanguage": "ko-KR",
+        "datePublished": "2026-12-28",
+        "dateModified": "2026-12-28",
+        "image": "https://barungiltax.com/assets/og-image.png",
+        "mainEntityOfPage": "https://barungiltax.com/guide/nonresident/rates-deductions",
+        "author": { "@id": "https://barungiltax.com/#person" },
+        "publisher": { "@id": "https://barungiltax.com/#office" }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://barungiltax.com/#person",
+        "name": "양정길",
+        "jobTitle": "세무사",
+        "image": "https://barungiltax.com/assets/profile.jpg",
+        "url": "https://barungiltax.com/about",
+        "worksFor": { "@id": "https://barungiltax.com/#office" },
+        "sameAs": ["https://blog.naver.com/ctayjg"]
+      },
+      {
+        "@type": "AccountingService",
+        "@id": "https://barungiltax.com/#office",
+        "name": "바른길세무회계",
+        "url": "https://barungiltax.com/",
+        "telephone": "+82-10-8762-2146",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "서초대로78길 42, 5층 506호 (서초동, 현대기림오피스텔)",
+          "addressLocality": "서초구",
+          "addressRegion": "서울특별시",
+          "addressCountry": "KR"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://barungiltax.com/" },
+          { "@type": "ListItem", "position": 2, "name": "세무 정보", "item": "https://barungiltax.com/guide/" },
+          { "@type": "ListItem", "position": 3, "name": "비거주자 양도세", "item": "https://barungiltax.com/guide/nonresident/" },
+          { "@type": "ListItem", "position": 4, "name": "세율과 공제", "item": "https://barungiltax.com/guide/nonresident/rates-deductions" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "비거주자는 양도소득세 세율이 더 높나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 세율은 거주자와 같습니다(소득세법 제104조, 제121조 제2항). 차이는 공제와 비과세에서 생깁니다. 비거주자는 1세대 1주택 장기보유특별공제를 받지 못하고, 1세대 1주택 비과세도 원칙적으로 받지 못합니다(소득세법 제121조 제2항 단서)." }
+          },
+          {
+            "@type": "Question",
+            "name": "비거주자도 양도소득 기본공제 250만원을 받나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "받습니다. 부동산 등을 판 양도소득금액에서 한 해 250만원을 공제합니다(소득세법 제103조 제1항). 다만 2027년 1월 1일 이후 양도분부터 생기는 장기거주주택 기본공제 연 2,500만원은 비거주자에게 적용하지 않습니다(개정 소득세법 제121조 제2항 단서)." }
+          },
+          {
+            "@type": "Question",
+            "name": "비거주자였다가 다시 거주자가 된 뒤 팔면 장기보유특별공제는 어떻게 되나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "양도일 현재 거주자로서 1세대 1주택에 해당하면, 비거주자였던 기간을 포함한 전체 보유기간과 거주기간으로 1세대 1주택 공제율(표 2)을 적용한다는 기획재정부 해석이 있습니다(기획재정부 조세정책과-69, 2025.1.13.)." }
+          },
+          {
+            "@type": "Question",
+            "name": "해외에 있는 집도 주택 수에 들어가나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "다주택 중과를 판단할 때는 국내에 있는 주택 수로 봅니다(소득세법 시행령 제167조의10 제1항, 제167조의3 제1항)." }
+          },
+          {
+            "@type": "Question",
+            "name": "지방소득세도 따로 내나요?",
+            "acceptedAnswer": { "@type": "Answer", "text": "냅니다. 양도소득세와 별도로 개인지방소득세를 내며, 표준세율은 양도소득세 세율의 10분의 1입니다(지방세법 제103조의3 제1항, 제103조의10)." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<!--
+  세무 정보 꼭지 3 (비거주자 양도세 시리즈). 본문은 세무사 1인칭.
+  작성일: 2026-12-24. 법령·해석례·결정례는 국가법령정보센터, 국세법령정보시스템 원문으로 확인함.
+  2026.12.22. 개정 소득세법(법률 제22151호)의 2027.1.1. 시행분과 2028.1.1. 시행분을 6번 항목과 4·5번 항목에 반영함.
+-->
+<body data-page="guide">
+
+  <header class="header" id="header"></header>
+
+  <main class="post-page">
+    <article class="container post guide">
+      <nav class="crumb" aria-label="현재 위치">
+        <a href="/">홈</a><span aria-hidden="true">›</span>
+        <a href="/guide/">세무 정보</a><span aria-hidden="true">›</span>
+        <a href="/guide/nonresident/">비거주자 양도세</a><span aria-hidden="true">›</span>
+        <span>세율과 공제</span>
+      </nav>
+
+      <header class="post__head">
+        <span class="tag">비거주자 양도세 3편</span>
+        <h1 class="post__title">비거주자의 세율과 공제<br>거주자와 무엇이 같고 무엇이 다를까?</h1>
+        <p class="post__meta"><span>양정길 세무사</span></p>
+      </header>
+
+      <section class="guide__summary" aria-label="먼저 결론부터">
+        <h2>먼저 결론부터</h2>
+        <ol>
+          <li>비거주자도 한국 부동산을 팔면 거주자와 같은 방법으로 양도소득세를 계산하고, 세율도 같습니다. 2년 이상 보유하면 6~45%의 기본세율이고, 주택을 2년 안에 팔면 60~70%입니다.</li>
+          <li>양도소득 기본공제 250만원과 보유기간에 따른 일반 장기보유특별공제(최대 30%)는 받습니다. 그러나 1세대 1주택 장기보유특별공제(최대 80%)는 받지 못하고, 1세대 1주택 비과세도 출국 후 2년 안에 파는 경우 같은 예외를 빼면 받지 못합니다.</li>
+          <li>국내에 주택이 2채 이상이면 조정대상지역 주택에 중과세율이 붙는 것도 거주자와 같습니다. 2027년과 2028년부터 중과와 공제 규정이 단계적으로 바뀌므로, 파는 시기도 함께 보셔야 합니다.</li>
+        </ol>
+      </section>
+
+      <div class="post__body">
+        <p>해외에 살면서 한국 부동산을 팔 때는 거주자보다 세금이 많이 나오는지부터 궁금해집니다. 세율은 같고, 차이는 공제와 비과세에서 생깁니다. 이 글에서는 비거주자의 양도소득세 세율과 공제를 거주자와 비교해 법령과 해석례를 기준으로 정리했습니다. 거주자인지 비거주자인지는 양도일 현재로 판정하므로, 판정 기준은 <a href="/guide/nonresident/residency">1편</a>을 먼저 보시면 좋습니다.</p>
+
+        <h2 id="how">1. 비거주자도 거주자와 같은 방법으로 계산하나요?</h2>
+        <p>네. 국내에 있는 부동산을 판 소득은 비거주자에게도 국내원천소득이고(소득세법 제119조 제9호), <strong>거주자와 같은 방법으로 분류하여 과세</strong>합니다(같은 법 제121조 제2항). 계산 순서도 거주자와 같습니다(같은 법 제92조). 다른 점은 1세대 1주택에 주는 혜택을 원칙적으로 적용하지 않는다는 것입니다(같은 법 제121조 제2항 단서, 시행령 제180조의2 제1항).</p>
+        <div class="guide__table">
+          <table>
+            <thead><tr><th scope="col">단계</th><th scope="col">계산</th><th scope="col">비거주자</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">양도차익</th><td>양도가액에서 취득가액 등 필요경비를 뺀 금액</td><td>거주자와 같습니다<small>제92조 제2항 제1호</small></td></tr>
+              <tr><th scope="row">양도소득금액</th><td>양도차익에서 장기보유특별공제를 뺀 금액</td><td>보유기간별 일반 공제만 받고, 1세대 1주택 공제는 받지 못합니다<small>제95조 제2항, 제121조 제2항 단서</small></td></tr>
+              <tr><th scope="row">과세표준</th><td>양도소득금액에서 양도소득 기본공제를 뺀 금액</td><td>연 250만원, 거주자와 같습니다<small>제103조 제1항</small></td></tr>
+              <tr><th scope="row">세액</th><td>과세표준에 세율을 곱한 금액</td><td>거주자와 같은 세율입니다<small>제104조</small></td></tr>
+              <tr><th scope="row">지방소득세</th><td>양도소득세와 별도로 계산</td><td>표준세율은 양도소득세 세율의 10분의 1입니다<small>지방세법 제103조의3 제1항, 제103조의10</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="rates">2. 세율은 거주자와 같나요?</h2>
+        <p>같습니다. 비거주자라고 해서 세율이 따로 있지 않고, 보유기간과 자산 종류에 따라 거주자와 같은 세율을 적용합니다(소득세법 제104조 제1항, 제121조 제2항). 한 자산이 둘 이상의 세율에 해당하면 계산한 세액 중 큰 것을 적용합니다(같은 법 제104조 제1항).</p>
+        <div class="guide__table">
+          <table>
+            <thead><tr><th scope="col">구분</th><th scope="col">세율</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2년 이상 보유한 토지·건물(주택, 조합원입주권 포함)</th><td>기본세율 6~45%<small>제104조 제1항 제1호, 제55조 제1항</small></td></tr>
+              <tr><th scope="row">주택·조합원입주권, 1년 이상 2년 미만 보유</th><td>60%<small>제104조 제1항 제2호</small></td></tr>
+              <tr><th scope="row">주택·조합원입주권, 1년 미만 보유</th><td>70%<small>제104조 제1항 제3호</small></td></tr>
+              <tr><th scope="row">주택이 아닌 토지·건물, 1년 이상 2년 미만 보유</th><td>40%<small>제104조 제1항 제2호</small></td></tr>
+              <tr><th scope="row">주택이 아닌 토지·건물, 1년 미만 보유</th><td>50%<small>제104조 제1항 제3호</small></td></tr>
+              <tr><th scope="row">분양권</th><td>1년 미만 보유 70%, 그 밖에는 60%<small>제104조 제1항 제1호~제3호</small></td></tr>
+              <tr><th scope="row">비사업용 토지</th><td>기본세율에 10%p를 더한 16~55%<small>제104조 제1항 제8호</small></td></tr>
+              <tr><th scope="row">미등기 양도자산</th><td>70%<small>제104조 제1항 제10호</small></td></tr>
+              <tr><th scope="row">조정대상지역 주택, 1세대 2주택 이상(조합원입주권·분양권 포함)</th><td>기본세율에 20%p(3주택 이상 30%p)를 더한 세율. 5번에서 설명합니다<small>제104조 제7항</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>기본세율은 과세표준 구간마다 넘는 금액에 더 높은 세율을 적용하는 누진세율입니다(소득세법 제55조 제1항).</p>
+        <div class="guide__table">
+          <table>
+            <thead><tr><th scope="col">과세표준</th><th scope="col">세율</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1,400만원 이하</th><td>6%</td></tr>
+              <tr><th scope="row">1,400만원 초과 5,000만원 이하</th><td>15%</td></tr>
+              <tr><th scope="row">5,000만원 초과 8,800만원 이하</th><td>24%</td></tr>
+              <tr><th scope="row">8,800만원 초과 1억5천만원 이하</th><td>35%</td></tr>
+              <tr><th scope="row">1억5천만원 초과 3억원 이하</th><td>38%</td></tr>
+              <tr><th scope="row">3억원 초과 5억원 이하</th><td>40%</td></tr>
+              <tr><th scope="row">5억원 초과 10억원 이하</th><td>42%</td></tr>
+              <tr><th scope="row">10억원 초과</th><td>45%<small>제55조 제1항</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>세율을 정할 때 보유기간은 취득일부터 양도일까지이고, 상속받은 자산은 피상속인(돌아가신 분)이 취득한 날부터 셉니다(소득세법 제104조 제2항). 양도소득세와 별도로 개인지방소득세를 내며, 표준세율은 양도소득세 세율의 10분의 1입니다(지방세법 제103조의3 제1항).</p>
+
+        <h2 id="long-term">3. 장기보유특별공제는 얼마나 받나요?</h2>
+        <p>3년 이상 보유한 토지·건물은 양도차익에 보유기간별 공제율을 곱한 금액을 공제합니다(소득세법 제95조 제2항 표 1). 비거주자도 이 일반 공제는 받습니다. 그러나 1세대 1주택에 주는 공제(같은 항 표 2)는 <strong>비거주자에게 적용하지 않습니다</strong>(같은 법 제121조 제2항 단서, 시행령 제180조의2 제1항).</p>
+        <div class="guide__table">
+          <table>
+            <thead><tr><th scope="col">구분</th><th scope="col">일반 공제(표 1)</th><th scope="col">1세대 1주택 공제(표 2)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">받는 사람</th><td>3년 이상 보유한 토지·건물을 판 사람. 비거주자도 받습니다</td><td>양도일 현재 국내에 1주택을 보유하고 보유기간 중 2년 이상 거주한 1세대. 비거주자는 받지 못합니다<small>시행령 제159조의4, 제180조의2 제1항</small></td></tr>
+              <tr><th scope="row">공제율</th><td>보유 3년 6%에서 해마다 2%씩 늘어 15년 이상 30%</td><td>보유기간 연 4%(최대 40%)와 거주기간 연 4%(최대 40%)를 더해 최대 80%<small>제95조 제2항 표 1·표 2</small></td></tr>
+              <tr><th scope="row">10년 보유하고 그 집에서 10년 산 경우</th><td>20%</td><td>80%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>시행령은 해외이주나 1년 이상 해외 취학·근무로 세대 전원이 출국한 뒤 출국일부터 2년 안에 파는 1주택을 예외로 두지만, 이 예외는 1세대 1주택 비과세를 적용할 때에만 해당합니다(시행령 제180조의2 제1항 단서, 제154조 제1항 제2호 나목·다목). 이 비과세 특례는 5편에서 다룹니다.</p>
+        <div class="guide__case">
+          <h3>30년 넘게 보유한 집에 1세대 1주택 혜택을 적용하지 않은 사례</h3>
+          <p class="guide__src">조세심판원 조심 2025서1664 (2025.12.2., 기각)</p>
+          <p><strong>사실관계</strong> 납세자는 1989년에 취득한 서울의 다가구주택을 2021년 8월에 팔면서 1세대 1주택 비과세(고가주택)와 1세대 1주택 장기보유특별공제를 적용해 신고했습니다. 2006년부터 일본에서 선교사로 활동했지만 국내에 주민등록을 계속 두었고, 은퇴하면 귀국할 예정이라고 주장했습니다. 과세관청은 양도일 현재 비거주자라고 보고 두 혜택을 모두 배제했습니다.</p>
+          <p><strong>판단</strong> 조세심판원은 다음 점을 들어 비거주자로 본 처분에 잘못이 없다고 봤습니다.</p>
+          <ul>
+            <li>양도한 해의 국내 체류일이 183일에 미치지 못했습니다.</li>
+            <li>2006년부터 주로 일본에 머물며 그곳 교회의 목사로 일했습니다.</li>
+            <li>국내에 생계를 같이하는 가족이 없었고, 일본에서 영주권을 얻어 체류한 것으로 보였습니다.</li>
+          </ul>
+        </div>
+        <p>양도일 현재 비거주자로 판정되면 이처럼 비과세와 1세대 1주택 공제를 함께 받지 못하므로, 파는 집이 1주택이라면 <a href="/guide/nonresident/residency">거주자 판정</a>부터 확인하셔야 합니다.</p>
+
+        <h2 id="basic-deduction">4. 양도소득 기본공제 250만원은 받나요?</h2>
+        <p>받습니다. 부동산 등을 판 양도소득금액에서 한 해에 250만원을 공제합니다(소득세법 제103조 제1항 제1호). 거주자와 같은 방법으로 과세하기 때문입니다(같은 법 제121조 제2항).</p>
+        <ul>
+          <li><strong>한 해에 한 번:</strong> 같은 해에 부동산을 여러 건 팔아도 부동산 등에서는 합쳐서 250만원입니다(같은 법 제103조 제1항).</li>
+          <li><strong>미등기 자산:</strong> 등기하지 않고 판 자산에는 공제하지 않습니다(같은 항 제1호 단서).</li>
+          <li><strong>2027년부터 생기는 장기거주주택 공제:</strong> 2027년 1월 1일 이후 양도분부터 보유기간 중 10년 이상 거주했고 양도가액이 30억원 이하인 1세대 1주택은 기본공제가 연 2,500만원으로 늘어납니다. 이 공제는 비거주자에게 적용하지 않습니다(개정 소득세법 제103조 제1항 단서, 제121조 제2항 단서, 부칙 제13조).</li>
+        </ul>
+
+        <h2 id="multi-home">5. 국내에 집이 여러 채라면 중과세율이 붙나요?</h2>
+        <p>거주자와 똑같이 붙습니다. 조정대상지역에 있는 주택을 1세대 2주택 이상인 상태에서 팔면 기본세율에 20%p(3주택 이상은 30%p)를 더하고(소득세법 제104조 제7항), 장기보유특별공제도 적용하지 않습니다(같은 법 제95조 제2항). 국세청은 다주택 중과와 중과 배제 규정을 비거주자에게도 거주자와 똑같이 적용하고, 비거주자에게는 1세대 1주택 공제(표 2)를 적용하지 않는다고 답했습니다(사전-2021-법령해석재산-0842, 2021.8.2.).</p>
+        <ul>
+          <li><strong>주택 수:</strong> 국내에 있는 주택 수로 판단합니다(시행령 제167조의10 제1항, 제167조의3 제1항).</li>
+          <li><strong>2027년부터 한시 완화:</strong> 보유기간 등을 고려해 시행령으로 정하는 주택은 2027년에 팔면 기본세율에 5%p(3주택 이상 10%p), 2028년에 팔면 10%p(3주택 이상 15%p)를 더합니다. 2026년 5월 10일부터 12월 31일 사이에 판 이런 주택도 2027년 이후 예정신고나 확정신고를 하면 5%p(3주택 이상 10%p)를 적용합니다(개정 소득세법 제104조 제8항, 부칙 제14조).</li>
+        </ul>
+
+        <h2 id="changes">6. 2028년부터 장기보유특별공제는 어떻게 바뀌나요?</h2>
+        <p>2026년 12월 22일 개정된 소득세법은 2028년 1월 1일 이후 양도하는 주택부터 장기보유특별공제를 거주기간 중심의 '장기거주 소득공제'로 바꿉니다(개정 소득세법 제95조, 부칙 제1조 제1호·제11조). 비거주자에게 1세대 1주택 공제를 적용하지 않는 것은 그대로입니다(개정 소득세법 제121조 제2항 단서). 그래서 비거주자가 주택을 팔 때 받는 공제는 양도 시기에 따라 이렇게 달라집니다.</p>
+        <div class="guide__table">
+          <table>
+            <thead><tr><th scope="col">양도 시기</th><th scope="col">적용하는 공제율</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">2027년 12월 31일까지</th><td>보유기간별 6~30%(보유 3년 이상 6%, 15년 이상 30%)<small>제95조 제2항 표 1</small></td></tr>
+              <tr><th scope="row">2028년</th><td>보유기간별 3~15%와 거주기간별 4~30% 가운데 높은 것<small>개정 소득세법 제95조 제2항 표 1</small></td></tr>
+              <tr><th scope="row">2029년 이후</th><td>거주기간별 4~30%(보유 3년 이상이고 2년 이상 거주했을 때 4%, 15년 이상 거주 30%)<small>개정 소득세법 제95조 제2항 표 1</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>거주한 기간이 짧거나 없는 주택은 2028년부터 공제가 줄어듭니다. 거주기간에 넣어 주는 기간(취학·근무 등 부득이한 사유로 거주하지 못한 기간, 일정한 등록 임대주택의 임대기간 등)은 법과 시행령에서 따로 정합니다(개정 소득세법 제95조 제6항·제7항). 주택이 아닌 토지·건물은 지금처럼 보유기간별 6~30%를 적용하지만, 비사업용 토지는 2028년 이후 양도분부터 이 공제를 적용하지 않고 세율도 기본세율에 20%p를 더한 26~65%로 오릅니다(개정 소득세법 제95조 제3항·제4항, 제104조 제1항 제8호). 같은 집이라도 파는 해에 따라 세금이 달라질 수 있으니, 거주한 기간과 파는 시기를 함께 따져 보셔야 합니다.</p>
+      </div>
+
+      <section class="guide__faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <details>
+          <summary>비거주자는 양도소득세 세율이 더 높나요?</summary>
+          <p>아닙니다. 세율은 거주자와 같습니다(소득세법 제104조, 제121조 제2항). 차이는 공제와 비과세에서 생깁니다. 비거주자는 1세대 1주택 장기보유특별공제를 받지 못하고, 1세대 1주택 비과세도 원칙적으로 받지 못합니다(소득세법 제121조 제2항 단서).</p>
+        </details>
+        <details>
+          <summary>비거주자도 양도소득 기본공제 250만원을 받나요?</summary>
+          <p>받습니다. 부동산 등을 판 양도소득금액에서 한 해 250만원을 공제합니다(소득세법 제103조 제1항). 다만 2027년 1월 1일 이후 양도분부터 생기는 장기거주주택 기본공제 연 2,500만원은 비거주자에게 적용하지 않습니다(개정 소득세법 제121조 제2항 단서).</p>
+        </details>
+        <details>
+          <summary>비거주자였다가 다시 거주자가 된 뒤 팔면 장기보유특별공제는 어떻게 되나요?</summary>
+          <p>양도일 현재 거주자로서 1세대 1주택에 해당하면, 비거주자였던 기간을 포함한 전체 보유기간과 거주기간으로 1세대 1주택 공제율(표 2)을 적용한다는 기획재정부 해석이 있습니다(기획재정부 조세정책과-69, 2025.1.13.).</p>
+        </details>
+        <details>
+          <summary>해외에 있는 집도 주택 수에 들어가나요?</summary>
+          <p>다주택 중과를 판단할 때는 국내에 있는 주택 수로 봅니다(소득세법 시행령 제167조의10 제1항, 제167조의3 제1항).</p>
+        </details>
+        <details>
+          <summary>지방소득세도 따로 내나요?</summary>
+          <p>냅니다. 양도소득세와 별도로 개인지방소득세를 내며, 표준세율은 양도소득세 세율의 10분의 1입니다(지방세법 제103조의3 제1항, 제103조의10).</p>
+        </details>
+      </section>
+
+      <section class="guide__basis" aria-labelledby="basis-title">
+        <h2 id="basis-title">근거</h2>
+        <ul>
+          <li><a href="https://www.law.go.kr/법령/소득세법" target="_blank" rel="noopener">소득세법</a> 제55조 제1항, 제92조, 제95조, 제103조, 제104조, 제119조 제9호, 제121조 제2항 (법률 제21221호, 2026.7.1. 시행)</li>
+          <li><a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=292829&amp;efYd=20270101" target="_blank" rel="noopener">개정 소득세법</a> 제95조, 제103조 제1항 단서, 제104조 제1항 제8호·제8항, 제121조 제2항 단서, 부칙 제1조·제11조·제13조·제14조 (법률 제22151호, 2026.12.22. 공포, 2027.1.1. 시행. 제95조와 제104조 제1항 제8호는 2028.1.1. 시행)</li>
+          <li><a href="https://www.law.go.kr/법령/소득세법시행령" target="_blank" rel="noopener">소득세법 시행령</a> 제154조 제1항, 제159조의4, 제167조의3, 제167조의10, 제180조의2 (대통령령 제36878호, 2026.12.3. 시행)</li>
+          <li><a href="https://www.law.go.kr/법령/지방세법" target="_blank" rel="noopener">지방세법</a> 제103조의3, 제103조의10 (법률 제21308호, 2026.7.1. 시행)</li>
+          <li><a href="https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=010000000000514730" target="_blank" rel="noopener">사전-2021-법령해석재산-0842</a> (2021.8.2.)</li>
+          <li><a href="https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=200000000000010241" target="_blank" rel="noopener">기획재정부 조세정책과-69</a> (2025.1.13.)</li>
+          <li><a href="https://taxlaw.nts.go.kr/pd/USEPDA002P.do?ntstDcmId=200000000000019130" target="_blank" rel="noopener">조세심판원 조심 2025서1664</a> (2025.12.2.)</li>
+        </ul>
+      </section>
+
+      <section class="guide__related" aria-labelledby="related-title">
+        <h2 id="related-title">블로그에서 더 읽기</h2>
+        <ul>
+          <li><a href="https://blog.naver.com/ctayjg/223960803312" target="_blank" rel="noopener">비거주자 양도소득세, 거주자로 인정받는 것이 유리할까?</a></li>
+          <li><a href="https://blog.naver.com/ctayjg/223769054278" target="_blank" rel="noopener">비거주자가 다시 거주자가 된 경우 1주택 비과세와 장기보유특별공제 적용 방법</a></li>
+          <li><a href="https://blog.naver.com/ctayjg/223926582945" target="_blank" rel="noopener">보유기간 1년 미만, 2년 미만 단기양도 세율</a></li>
+          <li><a href="https://blog.naver.com/ctayjg/224367722965" target="_blank" rel="noopener">[세제개편안③] 다주택자 양도소득세 중과 한시 완화, 비사업용 토지 중과세율 상향 및 장특 배제</a></li>
+          <li><a href="https://blog.naver.com/ctayjg/224499746885" target="_blank" rel="noopener">장기거주소득공제, 직장 · 학교 때문에 이사한 기간도 거주기간 인정 - 리모델링 기간, 장기보유특별공제 개편 (국회 통과)</a></li>
+        </ul>
+      </section>
+
+      <nav class="post__nav guide__pager" aria-label="세무 정보 이동">
+        <a href="/guide/nonresident/dual-residency"><span>이전</span>한국과 외국 모두에서 거주자라면?</a>
+        <a href="/guide/nonresident/"><span>목차</span>비거주자 양도세 전체 보기</a>
+        <a class="is-next" href="/guide/nonresident/one-house-exemption"><span>다음</span>비거주자도 1세대 1주택 비과세를 받을 수 있을까?</a>
+      </nav>
+
+      <div class="post__cta">
+        <div>
+          <strong>비거주자 양도소득세를 미리 계산해 보고 싶으시다면</strong>
+          <p>취득일과 취득가액, 팔려는 시기와 예상 가격, 국내에 가진 주택 수와 그 집에 거주한 기간을 카카오톡으로 남겨 주세요. 제가 직접 살펴보고 답변드립니다.</p>
+        </div>
+        <a class="btn btn--primary" data-site-link="kakao" target="_blank" rel="noopener">카카오톡 상담 문의 ↗</a>
+      </div>
+
+      <aside class="guide__author" aria-label="글쓴이">
+        <img src="/assets/profile.jpg" alt="양정길 세무사" width="72" height="72">
+        <div>
+          <strong>양정길 세무사</strong>
+          <p>바른길세무회계 대표 세무사. 양도·상속·증여·비거주자 세금을 주로 다룹니다.</p>
+          <a href="/about">세무사 소개 →</a>
+        </div>
+      </aside>
+
+      <p class="guide__note">법령과 해석례, 결정례 원문을 확인해 썼습니다. 실제 세금은 개별 사실관계에 따라 달라질 수 있습니다.</p>
+    </article>
+  </main>
+
+  <footer class="footer" id="footer"></footer>
+
+  <script src="/js/posts.js"></script>
+  <script src="/js/layout.js"></script>
+</body>
+</html>

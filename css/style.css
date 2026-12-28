@@ -600,6 +600,7 @@ body[data-draft]::after {
 .guide__table th, .guide__table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .guide__table thead th { background: var(--bg-soft); font-size: 14px; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .guide__table tbody th { width: 30%; font-weight: 700; color: var(--ink); }
+.guide__table--steps tbody th { width: 1%; white-space: nowrap; } /* 2026-12-28: 첫 칸이 1·2·3 번호뿐인 표(판정 순서 등)는 첫 칸을 글자 폭만큼만 (사용자 요청 "단계랑 기준이 너무 떨어져 있음") */
 .guide__table td small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.5; color: var(--ink-3); }
 
 /* 결정례 상자 */
